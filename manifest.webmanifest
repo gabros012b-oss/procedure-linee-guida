@@ -1,0 +1,16 @@
+{
+  "name": "Procedure & Linee Guida",
+  "short_name": "Procedure",
+  "description": "Ricerca rapida di procedure e linee guida ufficiali. App sviluppata da: GabrasLepras",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7F7",
+  "theme_color": "#00695C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

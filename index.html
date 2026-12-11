@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00695C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Procedure">
+<title>Procedure &amp; Linee Guida</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root { --primary:#00695C; --primary-light:#B2DFDB; --info:#DCEBFA; --bg:#F5F7F7; --text:#1b1b1b; --muted:#5f6b6b; --danger:#B3261E; --warn:#E65100; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); }
+  body { display:flex; flex-direction:column; min-height:100vh; padding-bottom: env(safe-area-inset-bottom); }
+  header { background:var(--primary); color:#fff; padding: calc(env(safe-area-inset-top) + 12px) 16px 10px; position:sticky; top:0; z-index:10; }
+  header h1 { margin:0; font-size:19px; font-weight:700; }
+  nav.tabs { display:flex; background:#fff; border-bottom:1px solid #ddd; position:sticky; top:0; z-index:9; }
+  nav.tabs button { flex:1; padding:12px 8px; border:0; background:none; font-size:15px; color:var(--muted); border-bottom:3px solid transparent; }
+  nav.tabs button.active { color:var(--primary); border-bottom-color:var(--primary); font-weight:700; }
+  main { flex:1; padding:12px; max-width:760px; width:100%; margin:0 auto; }
+  .search { display:flex; gap:8px; margin-bottom:10px; }
+  .search input { flex:1; font-size:17px; padding:11px 12px; border:1px solid #bbb; border-radius:10px; background:#fff; }
+  button.primary { background:var(--primary); color:#fff; border:0; border-radius:10px; padding:11px 16px; font-size:15px; font-weight:600; }
+  button.ghost { background:none; border:0; color:var(--primary); font-size:15px; padding:8px 6px; font-weight:600; }
+  button.danger { background:none; border:0; color:var(--danger); font-size:15px; padding:8px 6px; font-weight:600; }
+  button.outline { background:#fff; border:1px solid #aaa; border-radius:10px; padding:10px 12px; font-size:15px; width:100%; text-align:left; margin:4px 0; }
+  .card { background:#fff; border-radius:12px; padding:12px 14px; margin:10px 0; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .card.info { background:var(--info); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+  .chip { border:1px solid #9aa; background:#fff; border-radius:16px; padding:6px 11px; font-size:14px; cursor:pointer; }
+  .chip.on { background:var(--primary-light); border-color:var(--primary); }
+  .kind { display:inline-block; font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; background:#eee; }
+  .hit { display:flex; gap:8px; padding:7px 0; border-top:1px solid #eee; cursor:pointer; font-size:14px; }
+  .hit b.pg { color:var(--primary); min-width:52px; }
+  mark { background:#FFD54F66; font-weight:700; color:inherit; }
+  .warn { color:var(--warn); font-size:13px; }
+  .empty { text-align:center; color:var(--muted); padding:30px 10px; }
+  .footer { text-align:center; color:var(--muted); font-size:12px; padding:16px 0 28px; }
+  .footer strong { color:var(--primary); }
+  .fab { position:fixed; right:16px; bottom:calc(env(safe-area-inset-bottom) + 16px); background:var(--primary); color:#fff; border:0; border-radius:28px; padding:14px 20px; font-size:16px; font-weight:700; box-shadow:0 3px 8px rgba(0,0,0,.25); }
+  /* finestre */
+  .overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; }
+  .dialog { background:#fff; border-radius:14px; padding:18px; width:100%; max-width:480px; max-height:90vh; overflow:auto; }
+  .dialog h2 { margin:0 0 10px; font-size:18px; }
+  .dialog label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  .dialog input, .dialog select { width:100%; font-size:16px; padding:10px; border:1px solid #bbb; border-radius:8px; }
+  .dialog .actions { display:flex; justify-content:flex-end; gap:6px; margin-top:14px; }
+  .viewer { position:fixed; inset:0; background:#333; display:flex; flex-direction:column; z-index:60; }
+  .viewer header { display:flex; align-items:center; gap:10px; }
+  .viewer header .t { flex:1; overflow:hidden; }
+  .viewer header .t div:first-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; font-size:15px; }
+  .viewer .stage { flex:1; overflow:auto; text-align:center; padding:8px 0; }
+  .viewer canvas { max-width:100%; background:#fff; }
+  .viewer .bar { background:#fff; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header><h1>Procedure &amp; Linee Guida</h1></header>
+<nav class="tabs">
+  <button id="tabCerca" class="active">🔎 Cerca</button>
+  <button id="tabArchivio">📚 Archivio <span id="archCount"></span></button>
+</nav>
+
+<main>
+  <!-- CERCA -->
+  <section id="viewCerca">
+    <div class="search">
+      <input id="q" type="search" placeholder="Es. emocolture, PICC, lesioni da pressione..." enterkeyhint="search" autocomplete="off">
+      <button id="go" class="primary">Cerca</button>
+    </div>
+
+    <div id="welcome">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px">
+          <strong style="flex:1">Domande rapide</strong>
+          <button id="editQuick" class="ghost">Modifica</button>
+        </div>
+        <div id="quickChips" class="chips"></div>
+        <div id="quickEdit" class="hidden">
+          <div class="search">
+            <input id="newQuick" placeholder="Nuova domanda rapida">
+            <button id="addQuick" class="ghost">Aggiungi</button>
+          </div>
+          <button id="resetQuick" class="ghost">Ripristina l'elenco iniziale</button>
+        </div>
+      </div>
+      <div class="card info">
+        <h3>Dove cerca</h3>
+        <div class="muted" style="color:#222;font-size:14px;line-height:1.5">
+          • 📚 <b>Archivio</b>: dentro il testo dei tuoi PDF, anche offline<br>
+          • 🇮🇹 <b>Enti italiani</b>: ISS/SNLG, Ministero, AIFA, AGENAS, FNOPI, GAVeCeLT, ANIARTI, SIMPIOS, AISLeC<br>
+          • 🏥 <b>Procedure di ospedali e ASL</b> (PDF)<br>
+          • 🌍 <b>OMS, CDC, NICE, RNAO, ECDC</b> e altre fonti internazionali<br>
+          • 🩹 <b>Lesioni e medicazioni</b>: EPUAP, NPIAP, EWMA, IWGDF<br>
+          • 📖 <b>PubMed</b>: solo linee guida e consensus degli ultimi 10 anni
+        </div>
+        <div class="muted" style="margin-top:8px">Le fonti del web si aprono in una nuova scheda. Quando trovi un PDF ufficiale, scaricalo e salvalo in Archivio.</div>
+      </div>
+      <div id="archiveAdvice" class="card hidden">
+        <h3>Consiglio</h3>
+        <div class="muted" style="color:#222">Nella scheda Archivio trovi i documenti di base da salvare. Aggiungi anche le procedure del tuo ospedale: la ricerca le mostra per prime.</div>
+      </div>
+    </div>
+
+    <div id="results" class="hidden">
+      <div id="sourceChips" class="chips"></div>
+      <div id="resultBody"></div>
+    </div>
+  </section>
+
+  <!-- ARCHIVIO -->
+  <section id="viewArchivio" class="hidden">
+    <div class="card info">
+      <h3>Il tuo archivio</h3>
+      <div style="color:#222;font-size:14px">Protocolli del tuo ospedale, raccomandazioni del Ministero, linee guida: la ricerca guarda dentro il loro testo, anche senza internet. I documenti restano solo su questo dispositivo.</div>
+    </div>
+    <div class="card">
+      <h3>📌 Documenti di base consigliati</h3>
+      <div class="muted">Cerca il PDF ufficiale, scaricalo e poi caricalo con «+ Aggiungi PDF».</div>
+      <div id="recommended"></div>
+      <div class="muted" style="margin-top:6px">• Le procedure del tuo ospedale: chiedile al coordinatore o scaricale dall'intranet aziendale.</div>
+    </div>
+    <div id="docList"></div>
+    <div class="muted" style="margin:12px 0 90px">Verifica sempre che i documenti siano la versione in vigore nella tua azienda.</div>
+  </section>
+  <div class="footer">App sviluppata da: <strong>GabrasLepras</strong></div>
+</main>
+
+<button id="fab" class="fab hidden">+ Aggiungi PDF</button>
+
+<!-- finestre -->
+<div id="overlay" class="overlay hidden"><div class="dialog" id="dialog"></div></div>
+
+<!-- visualizzatore PDF -->
+<div id="viewer" class="viewer hidden">
+  <header>
+    <button id="vClose" class="ghost" style="color:#fff">✕</button>
+    <div class="t"><div id="vTitle"></div><div id="vSub" style="font-size:12px;opacity:.9"></div></div>
+  </header>
+  <div class="stage"><canvas id="vCanvas"></canvas></div>
+  <div class="bar">
+    <button id="vPrev" class="ghost">‹ Precedente</button>
+    <span id="vPage" class="muted"></span>
+    <button id="vNext" class="ghost">Successiva ›</button>
+  </div>
+</div>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
